@@ -1,11 +1,438 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <title>Кванториум Вязьма</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Кванториум Вязьма — Детский технопарк</title>
+<meta name="description" content="Детский технопарк «Кванториум» в Вязьме — современное инженерное образование для школьников." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root {
+--bg-dark: #0a1628;
+--bg-card: rgba(15, 35, 65, 0.75);
+--blue-bright: #00d4ff;
+--white: #f0f7ff;
+--gray: #a8c5e2;
+--border: rgba(0, 212, 255, 0.35);
+--glass: rgba(30, 80, 140, 0.25);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+font-family: 'Montserrat', system-ui, sans-serif;
+background: var(--bg-dark); color: var(--white);
+line-height: 1.6; min-height: 100vh; overflow-x: hidden;
+}
+body::before {
+content: ''; position: fixed; inset: 0;
+background-image: linear-gradient(rgba(0,180,255,.03) 1px, transparent 1px),
+linear-gradient(90deg, rgba(0,180,255,.03) 1px, transparent 1px);
+background-size: 40px 40px; pointer-events: none; z-index: 0;
+}
+.orb { position: fixed; border-radius: 50%; filter: blur(80px); opacity: 0.3; pointer-events: none; z-index: 0; }
+.orb-1 { width: 380px; height: 380px; background: #0066ff; top: -80px; left: -80px; }
+.orb-2 { width: 280px; height: 280px; background: #00d4ff; bottom: 8%; right: -60px; }
+.container { width: min(1160px, 92%); margin: 0 auto; position: relative; z-index: 1; }
+header {
+position: sticky; top: 0; z-index: 100;
+background: rgba(10, 22, 40, 0.88); backdrop-filter: blur(14px);
+border-bottom: 1px solid var(--border);
+}
+.header-inner { display: flex; align-items: center; justify-content: space-between; padding: 0.85rem 0; gap: 1rem; }
+.logo { display: flex; align-items: center; gap: 0.7rem; text-decoration: none; color: var(--white); }
+.logo-icon {
+width: 46px; height: 46px; border-radius: 11px;
+background: linear-gradient(135deg, #00d4ff, #1e90ff);
+display: grid; place-items: center; font-family: 'Orbitron', sans-serif; font-weight: 900;
+box-shadow: 0 0 18px rgba(0, 212, 255, 0.45);
+}
+.logo-text { font-family: 'Orbitron', sans-serif; font-weight: 700; font-size: 1.05rem; line-height: 1.2; }
+.logo-text span { color: var(--blue-bright); }
+nav ul { display: flex; list-style: none; gap: 0.3rem; flex-wrap: wrap; justify-content: flex-end; }
+nav a {
+display: block; padding: 0.5rem 0.95rem; color: var(--gray); text-decoration: none;
+font-weight: 500; font-size: 0.9rem; border-radius: 8px; border: 1px solid transparent; transition: 0.25s;
+}
+nav a:hover, nav a.active { color: var(--white); background: var(--glass); border-color: var(--border); }
+.burger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 6px; }
+.burger span { width: 24px; height: 2px; background: var(--blue-bright); border-radius: 2px; }
+section { padding: 3.8rem 0; position: relative; z-index: 1; }
+.section-title {
+font-family: 'Orbitron', sans-serif; font-size: clamp(1.45rem, 3.5vw, 2.2rem);
+font-weight: 700; text-align: center; margin-bottom: 0.45rem;
+background: linear-gradient(90deg, #fff, var(--blue-bright));
+-webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.section-sub { text-align: center; color: var(--gray); max-width: 620px; margin: 0 auto 2.4rem; }
+.hero { padding: 4.5rem 0 2.5rem; text-align: center; }
+.hero-badge {
+display: inline-block; padding: 0.35rem 1rem; background: var(--glass);
+border: 1px solid var(--border); border-radius: 40px; font-size: 0.82rem;
+color: var(--blue-bright); margin-bottom: 1.3rem;
+}
+.hero h1 {
+font-family: 'Orbitron', sans-serif; font-size: clamp(1.9rem, 5.5vw, 3.3rem);
+font-weight: 900; line-height: 1.15; margin-bottom: 1rem;
+}
+.hero h1 span { color: var(--blue-bright); }
+.hero p { color: var(--gray); max-width: 640px; margin: 0 auto 1.8rem; font-size: 1.08rem; }
+.hero-buttons { display: flex; gap: 0.8rem; justify-content: center; flex-wrap: wrap; }
+.btn {
+display: inline-flex; align-items: center; padding: 0.8rem 1.6rem; border-radius: 10px;
+font-weight: 600; font-size: 0.92rem; text-decoration: none; border: none; cursor: pointer;
+font-family: inherit; transition: 0.25s;
+}
+.btn-primary { background: linear-gradient(135deg, #00d4ff, #1e90ff); color: #0a1628; box-shadow: 0 4px 22px rgba(0, 212, 255, 0.4); }
+.btn-primary:hover { transform: translateY(-2px); }
+.btn-outline { background: transparent; color: var(--white); border: 1px solid var(--border); }
+.btn-outline:hover { background: var(--glass); border-color: var(--blue-bright); }
+.marquee-section {
+padding: 1rem 0; background: rgba(0, 100, 180, 0.14);
+border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); overflow: hidden;
+}
+.marquee-track { display: flex; width: max-content; animation: marquee 32s linear infinite; }
+.marquee-track:hover { animation-play-state: paused; }
+.marquee-item {
+padding: 0 2.2rem; white-space: nowrap; font-family: 'Orbitron', sans-serif;
+font-size: 0.9rem; color: var(--blue-bright);
+}
+@keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+.cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 1.3rem; }
+.card {
+background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px;
+overflow: hidden; transition: 0.3s; backdrop-filter: blur(8px);
+}
+.card:hover { transform: translateY(-5px); border-color: var(--blue-bright); box-shadow: 0 10px 32px rgba(0, 180, 255, 0.22); }
+.card.clickable { cursor: pointer; }
+.card-img {
+height: 160px; background: linear-gradient(135deg, #0d2a4a, #1a4a7a);
+display: grid; place-items: center; position: relative; overflow: hidden;
+}
+.card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.card-img .placeholder { font-family: 'Orbitron', sans-serif; font-size: 0.85rem; color: rgba(0, 212, 255, 0.5); letter-spacing: 1px; text-align: center; }
+.card-body { padding: 1.25rem; }
+.card-tag {
+display: inline-block; font-size: 0.7rem; padding: 0.2rem 0.65rem;
+background: rgba(0, 212, 255, 0.14); color: var(--blue-bright); border-radius: 16px; margin-bottom: 0.55rem;
+}
+.card h3 { font-size: 1.08rem; margin-bottom: 0.4rem; font-weight: 600; }
+.card p { color: var(--gray); font-size: 0.88rem; margin-bottom: 0.7rem; }
+.card-link { color: var(--blue-bright); font-size: 0.85rem; font-weight: 600; }
+.dir-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.15rem; }
+.dir-card {
+background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
+padding: 1.4rem; transition: 0.25s; position: relative; overflow: hidden;
+}
+.dir-card::before {
+content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%;
+background: linear-gradient(to bottom, var(--blue-bright), transparent); opacity: 0; transition: 0.25s;
+}
+.dir-card:hover { border-color: var(--blue-bright); background: rgba(20, 50, 90, 0.55); }
+.dir-card:hover::before { opacity: 1; }
+.dir-card h3 { font-size: 1.05rem; margin-bottom: 0.4rem; color: var(--blue-bright); }
+.dir-card p { color: var(--gray); font-size: 0.86rem; }
+.gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+.gallery-item {
+border-radius: 12px; overflow: hidden; border: 1px solid var(--border);
+aspect-ratio: 16/10; background: #0d2a4a; position: relative;
+}
+.gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.gallery-caption {
+position: absolute; bottom: 0; left: 0; right: 0; padding: 0.6rem 0.9rem;
+font-size: 0.8rem; color: var(--white);
+background: linear-gradient(transparent, rgba(5, 15, 30, 0.9));
+}
+.schedule-wrapper { overflow-x: auto; border-radius: 14px; border: 1px solid var(--border); background: var(--bg-card); }
+table { width: 100%; border-collapse: collapse; min-width: 680px; }
+th, td { padding: 0.9rem 1rem; text-align: left; border-bottom: 1px solid rgba(0, 180, 255, 0.12); }
+th {
+background: rgba(0, 100, 180, 0.22); font-family: 'Orbitron', sans-serif;
+font-size: 0.8rem; color: var(--blue-bright);
+}
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: rgba(0, 150, 255, 0.07); }
+td:first-child { font-weight: 600; }
+.time-cell { color: var(--blue-bright); font-variant-numeric: tabular-nums; }
+.schedule-note { margin-top: 1.3rem; text-align: center; color: var(--gray); font-size: 0.88rem; }
+.schedule-note a { color: var(--blue-bright); }
+.contacts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.2rem; }
+.contact-card {
+background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px;
+padding: 1.7rem; text-align: center; transition: 0.25s;
+}
+.contact-card:hover { border-color: var(--blue-bright); box-shadow: 0 0 24px rgba(0, 180, 255, 0.18); }
+.contact-card h3 { margin-bottom: 0.5rem; color: var(--blue-bright); }
+.contact-card p, .contact-card a { color: var(--gray); text-decoration: none; font-size: 0.92rem; }
+.contact-card a:hover { color: var(--blue-bright); }
+.vk-btn {
+display: inline-block; margin-top: 0.9rem; padding: 0.65rem 1.25rem;
+background: #0077ff; color: #fff !important; border-radius: 9px; font-weight: 600;
+}
+footer {
+padding: 2.2rem 0; border-top: 1px solid var(--border);
+text-align: center; color: var(--gray); font-size: 0.85rem; position: relative; z-index: 1;
+}
+footer a { color: var(--blue-bright); text-decoration: none; }
+.modal-overlay {
+position: fixed; inset: 0; background: rgba(5, 12, 25, 0.88);
+backdrop-filter: blur(8px); z-index: 200; display: none; align-items: center; justify-content: center; padding: 1.2rem;
+}
+.modal-overlay.open { display: flex; }
+.modal {
+background: #0d1f38; border: 1px solid var(--border); border-radius: 16px;
+max-width: 560px; width: 100%; max-height: 85vh; overflow-y: auto; padding: 1.8rem; position: relative;
+}
+.modal-close {
+position: absolute; top: 0.9rem; right: 1.1rem; background: none; border: none;
+color: var(--gray); font-size: 1.5rem; cursor: pointer; line-height: 1;
+}
+.modal-close:hover { color: var(--white); }
+.modal h2 { font-family: 'Orbitron', sans-serif; color: var(--blue-bright); margin-bottom: 0.9rem; padding-right: 1.8rem; font-size: 1.25rem; }
+.modal p { color: var(--gray); margin-bottom: 0.85rem; font-size: 0.95rem; }
+.modal-meta { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+.modal-sources { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(0, 180, 255, 0.2); }
+.modal-sources h4 { font-size: 0.85rem; color: var(--blue-bright); margin-bottom: 0.5rem; font-family: 'Orbitron', sans-serif; }
+.modal-sources ul { list-style: none; }
+.modal-sources li { margin-bottom: 0.35rem; }
+.modal-sources a { color: var(--gray); font-size: 0.88rem; }
+.modal-sources a:hover { color: var(--blue-bright); }
+.empty-state {
+text-align: center; padding: 2.5rem 1.5rem; border: 1px dashed var(--border);
+border-radius: 14px; color: var(--gray); background: rgba(15, 35, 65, 0.4);
+}
+.tab-content { display: none; }
+.tab-content.active { display: block; animation: fadeIn 0.35s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 860px) {
+.burger { display: flex; }
+nav {
+position: absolute; top: 100%; left: 0; right: 0;
+background: rgba(10, 22, 40, 0.97); border-bottom: 1px solid var(--border);
+max-height: 0; overflow: hidden; transition: max-height 0.3s ease;
+}
+nav.open { max-height: 360px; }
+nav ul { flex-direction: column; padding: 0.9rem; gap: 0.25rem; }
+nav a { padding: 0.7rem 1rem; }
+}
+</style>
 </head>
 <body>
-  <p>Обновлённая версия сайта находится в артефактах проекта. Полный файл index.html готов локально.</p>
-  <p><a href="https://vk.ru/kvantorium_vyazma">ВКонтакте</a></p>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<header>
+<div class="container header-inner">
+<a href="#" class="logo" data-tab="home">
+<div class="logo-icon">KV</div>
+<div class="logo-text">КВАНТОРИУМ<br><span>ВЯЗЬМА</span></div>
+</a>
+<button class="burger" id="burger" aria-label="Меню"><span></span><span></span><span></span></button>
+<nav id="nav">
+<ul>
+<li><a href="#" class="nav-link active" data-tab="home">Главная</a></li>
+<li><a href="#" class="nav-link" data-tab="projects">Проекты</a></li>
+<li><a href="#" class="nav-link" data-tab="directions">Направления</a></li>
+<li><a href="#" class="nav-link" data-tab="gallery">Фото</a></li>
+<li><a href="#" class="nav-link" data-tab="schedule">Расписание</a></li>
+<li><a href="#" class="nav-link" data-tab="contacts">Контакты</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<div id="home" class="tab-content active">
+<section class="hero">
+<div class="container">
+<div class="hero-badge">Детский технопарк · с 2022 года</div>
+<h1>Будущее начинается<br><span>в Кванториуме</span></h1>
+<p>Уникальная среда для ускоренного развития школьников по научно-исследовательским и инженерно-техническим направлениям. Современное оборудование и проектный подход.</p>
+<div class="hero-buttons">
+<a href="#" class="btn btn-primary" data-tab="directions">Выбрать направление</a>
+<a href="https://vk.ru/@kvantorium_vyazma-registraciya" target="_blank" rel="noopener" class="btn btn-outline">Записаться</a>
+</div>
+</div>
+</section>
+<div class="marquee-section">
+<div class="marquee-track">
+<span class="marquee-item">Робототехника</span><span class="marquee-item">IT-технологии</span><span class="marquee-item">3D-моделирование</span>
+<span class="marquee-item">Промышленный дизайн</span><span class="marquee-item">Гео-Аэро</span><span class="marquee-item">Биолого-химические технологии</span>
+<span class="marquee-item">Медицина XXI века</span><span class="marquee-item">Микроэлектроника</span><span class="marquee-item">Медиаквантум</span>
+<span class="marquee-item">Робототехника</span><span class="marquee-item">IT-технологии</span><span class="marquee-item">3D-моделирование</span>
+<span class="marquee-item">Промышленный дизайн</span><span class="marquee-item">Гео-Аэро</span><span class="marquee-item">Биолого-химические технологии</span>
+<span class="marquee-item">Медицина XXI века</span><span class="marquee-item">Микроэлектроника</span><span class="marquee-item">Медиаквантум</span>
+</div>
+</div>
+<section>
+<div class="container">
+<h2 class="section-title">О технопарке</h2>
+<p class="section-sub">Детский технопарк «Кванториум» создан на базе МБОУ СШ № 2 г. Вязьмы в рамках федерального проекта «Современная школа» национального проекта «Образование».</p>
+<div class="cards-grid">
+<div class="card"><div class="card-img"><span class="placeholder">LAB</span></div><div class="card-body"><h3>Высокие технологии</h3><p>3D-принтеры, лазерные станки, беспилотники, цифровые лаборатории и современное ПО.</p></div></div>
+<div class="card"><div class="card-img"><span class="placeholder">TEAM</span></div><div class="card-body"><h3>Педагоги-практики</h3><p>Опытные наставники помогают превращать идеи в работающие прототипы и проекты.</p></div></div>
+<div class="card"><div class="card-img"><span class="placeholder">PROJ</span></div><div class="card-body"><h3>Проектный подход</h3><p>От идеи до готового продукта: инженерные навыки, командная работа и творчество.</p></div></div>
+</div>
+</div>
+</section>
+</div>
+<div id="projects" class="tab-content">
+<section>
+<div class="container">
+<h2 class="section-title">Проекты</h2>
+<p class="section-sub">Карточки проектов кванторианцев. Нажмите на карточку, чтобы открыть описание и материалы.</p>
+<div class="cards-grid" id="projects-grid"></div>
+<div class="empty-state" id="projects-empty" style="display:none;margin-top:1rem;">
+<p>Список проектов пока пуст.</p>
+<p style="font-size:0.9rem;">Когда появятся реальные работы учеников, они отобразятся здесь с описанием и исходниками.</p>
+</div>
+</div>
+</section>
+</div>
+<div id="directions" class="tab-content">
+<section>
+<div class="container">
+<h2 class="section-title">Направления</h2>
+<p class="section-sub">Квантумы детского технопарка. Запись через Навигатор дополнительного образования Смоленской области.</p>
+<div class="dir-grid">
+<div class="dir-card"><h3>Робототехника</h3><p>Конструирование и программирование роботов, мехатроника, Arduino, соревновательные системы.</p></div>
+<div class="dir-card"><h3>IT-технологии</h3><p>Программирование, разработка игр и приложений, сетевые технологии.</p></div>
+<div class="dir-card"><h3>3D-моделирование</h3><p>Создание 3D-моделей, печать на 3D-принтерах, прототипирование.</p></div>
+<div class="dir-card"><h3>Промышленный дизайн</h3><p>Дизайн изделий, инженерная графика, макетирование, лазерное оборудование.</p></div>
+<div class="dir-card"><h3>Гео-Аэро</h3><p>Беспилотные летательные аппараты, аэрофотосъёмка, геоинформационные системы.</p></div>
+<div class="dir-card"><h3>Биолого-химические технологии</h3><p>Цифровые лаборатории, исследования в биологии и химии, экологический мониторинг.</p></div>
+<div class="dir-card"><h3>Медицина XXI века</h3><p>Современные подходы к медицине, физиология, цифровые инструменты.</p></div>
+<div class="dir-card"><h3>Микроэлектроника и радиотехника</h3><p>Схемотехника, пайка, радиоэлектроника, создание электронных устройств.</p></div>
+<div class="dir-card"><h3>Медиаквантум</h3><p>Создание медиаконтента, видеосъёмка, монтаж, цифровой сторителлинг.</p></div>
+</div>
+<div style="text-align:center;margin-top:2.2rem;">
+<a href="https://vk.ru/@kvantorium_vyazma-registraciya" target="_blank" rel="noopener" class="btn btn-primary">Записаться на обучение</a>
+</div>
+</div>
+</section>
+</div>
+<div id="gallery" class="tab-content">
+<section>
+<div class="container">
+<h2 class="section-title">Фотогалерея</h2>
+<p class="section-sub">Фотографии детского технопарка «Кванториум» на базе школы № 2 г. Вязьмы.</p>
+<div class="gallery-grid">
+<div class="gallery-item">
+<img src="https://www.admin-smolensk.ru/files/gallery/1387/big/121222-7_1670845243.jpg" alt="Кванториум Вязьма, декабрь 2022" loading="lazy" />
+<div class="gallery-caption">Кванториум Вязьма · визит руководства, декабрь 2022</div>
+</div>
+<div class="gallery-item"><div class="card-img" style="height:100%;"><span class="placeholder">Фото лабораторий<br>будут добавлены</span></div></div>
+<div class="gallery-item"><div class="card-img" style="height:100%;"><span class="placeholder">Оборудование<br>и занятия</span></div></div>
+</div>
+<p class="schedule-note" style="margin-top:1.5rem;">
+Источник фото: официальный сайт Правительства Смоленской области.
+Больше снимков — в <a href="https://vk.ru/kvantorium_vyazma" target="_blank" rel="noopener">группе ВКонтакте</a>.
+</p>
+</div>
+</section>
+</div>
+<div id="schedule" class="tab-content">
+<section>
+<div class="container">
+<h2 class="section-title">Расписание занятий</h2>
+<p class="section-sub">Расписание на 2025–2026 учебный год. Актуальные данные — в группе ВКонтакте.</p>
+<div class="schedule-wrapper">
+<table>
+<thead><tr><th>Квантум</th><th>Кабинет</th><th>Пн</th><th>Вт</th><th>Ср</th><th>Чт</th><th>Пт</th></tr></thead>
+<tbody>
+<tr><td>Медиаквантум</td><td>308</td><td class="time-cell">15:00</td><td></td><td></td><td></td><td class="time-cell">15:00</td></tr>
+<tr><td>Биолого-химические технологии</td><td>209</td><td class="time-cell">15:30</td><td></td><td></td><td></td><td class="time-cell">15:30</td></tr>
+<tr><td>Медицина 21 века</td><td>209</td><td class="time-cell">15:30</td><td></td><td></td><td></td><td class="time-cell">15:30</td></tr>
+<tr><td>Промышленный дизайн / 3D-моделирование</td><td>104</td><td></td><td class="time-cell">18:00</td><td></td><td></td><td class="time-cell">17:00</td></tr>
+<tr><td>IT-технологии</td><td>307</td><td class="time-cell">14:20</td><td class="time-cell">14:20</td><td class="time-cell">14:20</td><td class="time-cell">14:20</td><td class="time-cell">14:20</td></tr>
+<tr><td>Робототехника / Гео-Аэро</td><td>307</td><td class="time-cell">15:00</td><td class="time-cell">15:00</td><td></td><td class="time-cell">15:00</td><td></td></tr>
+<tr><td>3D-моделирование для начинающих</td><td>104</td><td></td><td class="time-cell">14:00</td><td class="time-cell">14:00</td><td class="time-cell">14:00</td><td></td></tr>
+</tbody>
+</table>
+</div>
+<p class="schedule-note">Источник: <a href="https://vk.ru/@kvantorium_vyazma-raspisanie-zanyatii-2526" target="_blank" rel="noopener">статья ВКонтакте «Расписание занятий»</a>.</p>
+</div>
+</section>
+</div>
+<div id="contacts" class="tab-content">
+<section>
+<div class="container">
+<h2 class="section-title">Контакты и ВКонтакте</h2>
+<p class="section-sub">Новости, запись и расписание — в официальной группе.</p>
+<div class="contacts-grid">
+<div class="contact-card"><h3>Группа ВКонтакте</h3><p>Новости, фото, анонсы</p><a href="https://vk.ru/kvantorium_vyazma" target="_blank" rel="noopener" class="vk-btn">Открыть группу</a></div>
+<div class="contact-card"><h3>Запись на обучение</h3><p>Через Навигатор доп. образования</p><a href="https://vk.ru/@kvantorium_vyazma-registraciya" target="_blank" rel="noopener" class="vk-btn" style="background:#00a0e3;">Регистрация</a></div>
+<div class="contact-card"><h3>Расписание</h3><p>Актуальные дни и время</p><a href="https://vk.ru/@kvantorium_vyazma-raspisanie-zanyatii-2526" target="_blank" rel="noopener" class="vk-btn" style="background:#1a7a4c;">Смотреть</a></div>
+<div class="contact-card"><h3>Связаться</h3><p><a href="tel:+79156539917">+7 915 653-99-17</a><br><a href="mailto:kvant-vzm@mail.ru">kvant-vzm@mail.ru</a></p><p style="margin-top:0.7rem;font-size:0.85rem;">МБОУ СШ № 2, г. Вязьма<br>Загородный пер., 23</p></div>
+</div>
+</div>
+</section>
+</div>
+<footer><div class="container"><p>© 2022–2026 Детский технопарк «Кванториум» Вязьма · <a href="https://kvantorium.vzm.su/" target="_blank" rel="noopener">kvantorium.vzm.su</a></p></div></footer>
+<div class="modal-overlay" id="modal">
+<div class="modal">
+<button class="modal-close" id="modal-close" aria-label="Закрыть">&times;</button>
+<div id="modal-body"></div>
+</div>
+</div>
+<script>
+const projects = [];
+const grid = document.getElementById('projects-grid');
+const empty = document.getElementById('projects-empty');
+function renderProjects() {
+grid.innerHTML = '';
+if (!projects.length) { empty.style.display = 'block'; return; }
+empty.style.display = 'none';
+projects.forEach(p => {
+const card = document.createElement('div');
+card.className = 'card clickable';
+card.dataset.id = p.id;
+card.innerHTML = '<div class="card-img"><span class="placeholder">PROJECT</span></div><div class="card-body"><span class="card-tag">' +
+(p.tag || 'Проект') + '</span><h3>' + p.title + '</h3><p>' + (p.short || '') +
+'</p><span class="card-link">Открыть описание</span></div>';
+card.addEventListener('click', () => openProject(p.id));
+grid.appendChild(card);
+});
+}
+const modal = document.getElementById('modal');
+const modalBody = document.getElementById('modal-body');
+document.getElementById('modal-close').addEventListener('click', () => modal.classList.remove('open'));
+modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') modal.classList.remove('open'); });
+function openProject(id) {
+const p = projects.find(x => x.id === id);
+if (!p) return;
+let sourcesHtml = '<div class="modal-sources"><h4>Материалы и исходники</h4>';
+if (p.sources && p.sources.length) {
+sourcesHtml += '<ul>' + p.sources.map(s => '<li><a href="' + s.url + '" target="_blank" rel="noopener">' + s.label + '</a></li>').join('') + '</ul>';
+} else {
+sourcesHtml += '<p style="font-size:0.88rem;margin:0">Пока не прикреплены.</p>';
+}
+sourcesHtml += '</div>';
+modalBody.innerHTML = '<h2>' + p.title + '</h2><div class="modal-meta">' +
+(p.tag ? '<span class="card-tag">' + p.tag + '</span>' : '') + '</div><p>' +
+(p.full || p.short || '') + '</p>' + sourcesHtml;
+modal.classList.add('open');
+}
+renderProjects();
+const tabs = document.querySelectorAll('.tab-content');
+function switchTab(tabId) {
+tabs.forEach(t => t.classList.remove('active'));
+document.querySelectorAll('.nav-link').forEach(a => a.classList.remove('active'));
+const target = document.getElementById(tabId);
+if (target) target.classList.add('active');
+document.querySelectorAll('.nav-link[data-tab="' + tabId + '"]').forEach(a => a.classList.add('active'));
+window.scrollTo({ top: 0, behavior: 'smooth' });
+document.getElementById('nav').classList.remove('open');
+}
+document.querySelectorAll('[data-tab]').forEach(el => {
+el.addEventListener('click', e => {
+e.preventDefault();
+const tab = el.dataset.tab;
+if (tab) switchTab(tab);
+});
+});
+document.getElementById('burger').addEventListener('click', () => {
+document.getElementById('nav').classList.toggle('open');
+});
+</script>
 </body>
 </html>
